@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 20px 0;
+    color: #FFA500;
+}
+
+h2 {
+    color: #FFFFFF;
+    margin: 20px 0;
+    font-size: 18px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+/* API Status */
+.api-status {
+    background-color: #1A1A1A;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #FFA500;
+}
+
+.dot.active {
+    background-color: #00FF00;
+    animation: none;
+}
+
+.dot.error {
+    background-color: #FF0000;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.last-update {
+    color: #666;
+    font-size: 12px;
+}
+
+/* Seletor de Datas */
+.data-selector {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.data-btn {
+    background-color: #1A1A1A;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #FFFFFF;
+    cursor: pointer;
+    flex: 1;
+    min-width: 150px;
+    transition: all 0.3s;
+}
+
+.data-btn.active {
+    border-color: #FFA500;
+    background-color: #333;
+}
+
+.data-btn .dia-semana {
+    display: block;
+    font-size: 12px;
+    color: #FFA500;
+}
+
+.data-btn .data-completa {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.data-btn .qtd-jogos {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* Tabela */
+.jogos-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #0A0A0A;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.jogos-table th {
+    background-color: #1A1A1A;
+    color: #FFA500;
+    padding: 12px 5px;
+    font-size: 13px;
+}
+
+.jogos-table td {
+    padding: 15px 5px;
+    border-bottom: 1px solid #333;
+    text-align: center;
+}
+
+.checkbox-cell {
+    width: 40px;
+}
+
+.checkbox-cell input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #FFA500;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-ao-vivo {
+    background-color: #FF4444;
+    color: white;
+}
+
+.status-previo {
+    background-color: #333;
+    color: #999;
+}
+
+.odds-value {
+    background-color: #222;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 60px;
+}
+
+.odds-casa { color: #00A86B; }
+.odds-empate { color: #FFA500; }
+.odds-visitante { color: #FF4444; }
+
+.placar {
+    font-weight: bold;
+    color: #FFA500;
+}
+
+/* Input de valor */
+.valor-container {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.valor-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #FFFFFF;
+}
+
+.valor-input {
+    width: 100%;
+    max-width: 300px;
+    background-color: #333;
+    border: 2px solid #FFFFFF;
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #FFFFFF;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Selection Info */
+.selection-info {
+    background-color: #1A1A1A;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #FFA500;
+    font-weight: bold;
+}
+
+/* Botões */
+.btn-confirmar {
+    background-color: #FF0000;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 20px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-confirmar:hover {
+    background-color: #CC0000;
+}
+
+.btn-primary {
+    background-color: #FFA500;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* Resultados */
+.resultado-container {
+    background-color: #1A1A1A;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    display: none;
+}
+
+.resultado-container.visible {
+    display: block;
+}
+
+.resultado-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.resultado-item .label {
+    color: #FFA500;
+}
+
+.destaque {
+    font-size: 24px;
+    color: #FFA500;
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* Lista de Combinações */
+.combinacoes-lista {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.combinacao-item {
+    background-color: #222;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 4px solid #FFA500;
+}
+
+.combinacao-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #FFA500;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.combinacao-jogos {
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 10px;
+    margin: 5px 0;
+    font-size: 13px;
+    align-items: center;
+}
+
+.resultado-simbolo {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.resultado-casa { background-color: #00A86B; color: white; }
+.resultado-empate { background-color: #FFA500; color: black; }
+.resultado-visitante { background-color: #FF4444; color: white; }
+
+.odd-valor {
+    font-weight: bold;
+    color: #FFA500;
+}
+
+.loading {
+    text-align: center;
+    color: #FFA500;
+    margin: 20px;
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 40px;
+}

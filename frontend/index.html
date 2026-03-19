@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Apostas Betano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 ANALISADOR DE APOSTAS BETANO</h1>
+        
+        <!-- Status da API -->
+        <div class="api-status" id="api-status">
+            <div class="status-indicator">
+                <span class="dot" id="api-dot"></span>
+                <span id="api-text">Conectando à API...</span>
+            </div>
+            <div class="last-update" id="last-update">--</div>
+        </div>
+
+        <!-- Seletor de Datas -->
+        <div class="data-selector" id="data-selector">
+            <button class="data-btn active" data-filtro="todos">
+                <span class="dia-semana">📅</span>
+                <span class="data-completa">Todos os jogos</span>
+                <span class="qtd-jogos" id="qtd-todos">0</span>
+            </button>
+            <button class="data-btn" data-filtro="hoje">
+                <span class="dia-semana">🔴 AO VIVO</span>
+                <span class="data-completa">Jogos de hoje</span>
+                <span class="qtd-jogos" id="qtd-hoje">0</span>
+            </button>
+            <button class="data-btn" data-filtro="previo">
+                <span class="dia-semana">⏳ PRÉVIOS</span>
+                <span class="data-completa">Jogos futuros</span>
+                <span class="qtd-jogos" id="qtd-previo">0</span>
+            </button>
+        </div>
+
+        <!-- Tabela de Jogos -->
+        <h2>JOGOS DISPONÍVEIS</h2>
+        
+        <table class="jogos-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>STATUS</th>
+                    <th>CASA</th>
+                    <th colspan="3">ODDS</th>
+                    <th>VISITANTE</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th>🏠</th>
+                    <th>🤝</th>
+                    <th>✈️</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="jogos-lista">
+                <!-- Jogos serão inseridos aqui -->
+            </tbody>
+        </table>
+
+        <!-- Área de aposta -->
+        <div class="valor-container">
+            <label class="valor-label" for="valor-minimo">VALOR POR APOSTA (R$)</label>
+            <input type="number" id="valor-minimo" class="valor-input" min="0.50" step="0.50" value="10.00">
+        </div>
+
+        <!-- Info da seleção -->
+        <div class="selection-info" id="selection-info">
+            <span id="jogos-selecionados">0 jogos selecionados</span>
+            <span id="combinacoes-info">0 combinações</span>
+        </div>
+
+        <!-- Botão principal -->
+        <button class="btn-confirmar" id="btn-calcular">
+            <span class="icone">✓</span>
+            ANALISAR COMBINAÇÕES
+        </button>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">Processando...</div>
+
+        <!-- Resultados -->
+        <div class="resultado-container" id="resultado">
+            <h2>📊 RESULTADO</h2>
+            
+            <div class="resultado-item">
+                <span class="label">Jogos:</span>
+                <span id="total-jogos">0</span>
+            </div>
+            <div class="resultado-item">
+                <span class="label">Combinações:</span>
+                <span id="total-combinacoes">0</span>
+            </div>
+            <div class="resultado-item">
+                <span class="label">Valor total:</span>
+                <span class="destaque" id="valor-total">R$ 0,00</span>
+            </div>
+
+            <h3>📋 COMBINAÇÕES</h3>
+            <div class="combinacoes-lista" id="combinacoes-lista"></div>
+
+            <button class="btn-primary" id="btn-nova-analise">NOVA ANÁLISE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
